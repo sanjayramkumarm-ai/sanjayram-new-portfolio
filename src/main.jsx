@@ -104,3 +104,5 @@ import './player'
 import './skills.css'
 
 import './projects'
+
+import './journey.css'
