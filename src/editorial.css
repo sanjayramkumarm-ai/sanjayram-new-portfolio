@@ -6,3 +6,5 @@
 .editorial sup{font-size:.5em;line-height:0}
 
 .hero h1.editorial{font-optical-sizing:none;font-variation-settings:'opsz' 18}
+
+.hero h1.editorial{font-optical-sizing:auto!important;font-variation-settings:'opsz' 96!important}
