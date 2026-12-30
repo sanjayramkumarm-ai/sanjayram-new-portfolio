@@ -1,0 +1,18 @@
+﻿.player{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:2;display:flex;gap:.4rem;padding:.2rem;border-radius:30px;background:#1c1c1f}
+header .player button{display:inline-flex!important;align-items:center;gap:.5rem}
+.player button,.panel button{font:inherit;font-size:.85rem;border:0;border-radius:30px;padding:.35rem .8rem;background:#c8ff3d;color:#1c1c1f;cursor:pointer}
+header .player [data-do=open]{background:transparent;color:#fff}
+.panel{position:fixed;left:50%;top:90px;translate:-50%;z-index:17;width:min(320px,90vw);box-sizing:border-box;display:grid;justify-items:center;gap:.8rem;padding:1.5rem;border-radius:28px;background:#1c1c1f;color:#fff;box-shadow:0 20px 50px #0007}
+.panel[hidden]{display:none}
+.panel .name{font-size:1.5rem}
+.panel div{display:flex;gap:.6rem}
+.panel label{display:flex;gap:.6rem;align-items:center}
+.panel input{accent-color:#c8ff3d}
+.eq{display:flex;align-items:flex-end;gap:3px;height:18px}
+.eq i{width:4px;height:4px;background:#c8ff3d}
+.panel .eq{height:44px}.panel .eq i{width:10px}
+.playing .eq i{animation:eq .5s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.3s!important}.eq i:nth-child(3){animation-delay:-.15s!important}.eq i:nth-child(4){animation-delay:-.4s!important}
+@keyframes eq{to{height:100%}}
+@media(max-width:600px){.player .name{display:none}}
+@media(prefers-reduced-motion:reduce){.playing .eq i{animation:none;height:60%}}

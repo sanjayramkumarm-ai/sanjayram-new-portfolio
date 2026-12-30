@@ -98,3 +98,5 @@ import './ink'
 import './fan'
 
 import './brief'
+
+import './player'
