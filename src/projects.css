@@ -1,0 +1,12 @@
+﻿#projects .card{position:relative;box-sizing:border-box;border:3px solid #1c1c1f;border-radius:28px;box-shadow:10px 10px 0 #1c1c1f;padding:clamp(1.5rem,3vw,3rem)}
+#projects .card h3,#projects .card h3 *{font-size:clamp(2.2rem,4vw,3.8rem)!important;line-height:1.05}
+#projects .card p{font-size:1.05rem;line-height:1.5}
+#projects .card .study,#projects .card .more .btn{font-size:1rem!important;line-height:1.2;letter-spacing:0;padding:.8rem 1.4rem;margin:4px;width:auto}
+#projects .card .study{border:2px solid currentColor;border-radius:30px}
+.preview{display:block;width:100%;margin-top:1rem;border:3px solid #1c1c1f;border-radius:16px;aspect-ratio:16/10;object-fit:cover;object-position:top}
+@media(min-width:900px) and (min-height:600px){
+  #projects.h .card{width:min(72vw,1100px);min-height:min(68vh,560px);justify-content:center}
+  #projects.h .card.has-shot{padding-right:48%}
+  #projects.h .preview{position:absolute;right:3%;top:50%;width:42%;margin:0;translate:0 -50%;rotate:3deg;transition:rotate .3s,scale .3s}
+  #projects.h .card:hover .preview{rotate:0deg;scale:1.04}
+}

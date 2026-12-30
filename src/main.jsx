@@ -102,3 +102,5 @@ import './brief'
 import './player'
 
 import './skills.css'
+
+import './projects'
