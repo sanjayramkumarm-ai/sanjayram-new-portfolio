@@ -1,16 +1,18 @@
 ﻿import './ripple.css'
 
 function start(){
+  const hero=document.querySelector('.hero')
+  if(!hero)return requestAnimationFrame(start)
   const canvas=document.createElement('canvas')
   canvas.className='ripple'
   canvas.setAttribute('aria-hidden','true')
-  document.body.append(canvas)
+  hero.append(canvas)
   const ctx=canvas.getContext('2d'),size=6
   let w,h,a,b,image,frames=0,running=false
 
   function resize(){
-    w=canvas.width=Math.ceil(innerWidth/size)
-    h=canvas.height=Math.ceil(innerHeight/size)
+    w=canvas.width=Math.ceil(hero.clientWidth/size)
+    h=canvas.height=Math.ceil(hero.clientHeight/size)
     a=new Float32Array(w*h);b=new Float32Array(w*h)
     image=ctx.createImageData(w,h)
   }
@@ -35,7 +37,8 @@ function start(){
     else{running=false;ctx.clearRect(0,0,w,h);a.fill(0);b.fill(0)}
   }
   function drop(e,radius,force){
-    const cx=Math.round(e.clientX/size),cy=Math.round(e.clientY/size)
+    const box=canvas.getBoundingClientRect()
+    const cx=Math.round((e.clientX-box.left)/size),cy=Math.round((e.clientY-box.top)/size)
     for(let y=-radius;y<=radius;y++)for(let x=-radius;x<=radius;x++){
       const px=cx+x,py=cy+y,near=1-Math.hypot(x,y)/radius
       if(near>0&&px>0&&py>0&&px<w-1&&py<h-1)a[py*w+px]-=near*force
@@ -46,8 +49,9 @@ function start(){
 
   resize()
   addEventListener('resize',resize)
-  addEventListener('pointermove',e=>drop(e,4,.6),{passive:true})
-  addEventListener('pointerdown',e=>drop(e,10,2.5),{passive:true})
+  hero.addEventListener('pointermove',e=>drop(e,4,.6),{passive:true})
+  hero.addEventListener('pointerdown',e=>drop(e,10,2.5),{passive:true})
 }
 
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)start()
+

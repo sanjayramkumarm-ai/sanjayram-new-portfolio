@@ -21,9 +21,9 @@ function water(h1){
   void main(){
     float x=texture2D(wave,v+vec2(px.x,0)).r-texture2D(wave,v-vec2(px.x,0)).r;
     float y=texture2D(wave,v+vec2(0,px.y)).r-texture2D(wave,v-vec2(0,px.y)).r;
-    vec2 bend=vec2(x,y)*.12;
+    vec2 bend=vec2(x,y)*.04;
     vec3 c=vec3(texture2D(page,v+bend*1.08).r,texture2D(page,v+bend).g,texture2D(page,v+bend*.92).b);
-    float shine=(x+y)*-.9;
+    float shine=(x+y)*-.4;
     gl_FragColor=vec4(c+shine,1);
   }`)
   gl.linkProgram(program)
@@ -115,3 +115,4 @@ function water(h1){
 }
 
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)start()
+
