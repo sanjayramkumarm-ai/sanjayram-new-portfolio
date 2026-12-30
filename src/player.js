@@ -38,11 +38,11 @@ const sounding=()=>song?!!audio&&!audio.paused:ctx?.state==='running'
 function play(){
   on=true
   if(song){
-    if(!audio){audio=new Audio(song);audio.loop=true;audio.volume=.4}
+    if(!audio){audio=new Audio(song);audio.loop=true;audio.volume=.12}
     audio.play().catch(()=>{})
   }else{
     if(!ctx){ctx=new AudioContext();out=ctx.createGain();out.connect(ctx.destination)}
-    ctx.resume();out.gain.value=1
+    ctx.resume();out.gain.value=.25
     clearInterval(timer);timer=setInterval(next,420)
   }
   draw()
@@ -66,3 +66,4 @@ function mount(){
   header.append(button);play()
 }
 mount()
+

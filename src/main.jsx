@@ -100,3 +100,5 @@ import './fan'
 import './brief'
 
 import './player'
+
+import './skills.css'

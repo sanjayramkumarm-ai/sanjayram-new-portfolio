@@ -1,0 +1,19 @@
+﻿#skills{grid-template-columns:repeat(6,1fr);gap:22px}
+#skills .row{grid-column:span 2;color:#1c1c1f;border:3px solid #1c1c1f;border-radius:28px;box-shadow:8px 8px 0 #000;rotate:-1.5deg;transition:rotate .25s,translate .25s}
+#skills .row:nth-of-type(even){rotate:1.5deg}
+#skills .row:nth-of-type(1),#skills .row:nth-of-type(4){grid-column:span 3}
+#skills .row:nth-of-type(7){grid-column:span 6}
+#skills .row:nth-of-type(1){background:#c8ff3d}
+#skills .row:nth-of-type(2){background:#ff8fc4}
+#skills .row:nth-of-type(3){background:#8fd3ff}
+#skills .row:nth-of-type(4){background:#ffb84d}
+#skills .row:nth-of-type(5){background:#b9a6ff}
+#skills .row:nth-of-type(6){background:#f3efe3}
+#skills .row:nth-of-type(7){background:#2b3bff;color:#fff}
+#skills .row:hover{rotate:0deg;translate:0 -8px}
+#skills h3{font-size:1.7rem}
+#skills li{background:#fff;color:#1c1c1f;border:2px solid #1c1c1f}
+#skills li:hover{background:#1c1c1f;color:#fff}
+#skills li::before{background:#2b3bff}
+#skills li:hover::before{background:#c8ff3d}
+@media(max-width:800px){#skills .row:nth-of-type(n){grid-column:1/-1;rotate:0deg}}
