@@ -1,15 +1,15 @@
 ﻿import './loader.css'
 
-// Change the loading time here
+// Change your words here
+const words = ['Waking up ideas', 'Stacking the code', 'Welcome to my world']
 const seconds = 3
 
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const box=document.createElement('div')
   box.className='loader'
-  box.innerHTML=`<div class="stagebox">
-      <div class="runner"><img src="/me.webp" alt=""></div>
-      <p class="name">SANJAYRAM</p>
-    </div>
+  box.innerHTML=`<img src="/me.webp" alt="">
+    <p></p>
+    <div class="bar"><div></div></div>
     <output>0%</output>
     <button>Skip intro</button>`
   document.body.append(box)
@@ -21,12 +21,13 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
     done=true
     document.querySelector('.intro button')?.click()
     box.classList.add('out')
-    setTimeout(()=>{box.remove();document.documentElement.style.overflow='';scrollTo(0,0)},700)
+    setTimeout(()=>{box.remove();document.documentElement.style.overflow='';scrollTo(0,0)},600)
   }
   const step=now=>{
     start??=now
     const p=Math.min((now-start)/(seconds*1000),1)
-    box.style.setProperty('--p',p)
+    box.querySelector('p').textContent=words[Math.min(words.length-1,Math.floor(p*words.length))]
+    box.querySelector('.bar div').style.width=p*100+'%'
     box.querySelector('output').textContent=Math.round(p*100)+'%'
     if(p<1&&!done)requestAnimationFrame(step);else finish()
   }
