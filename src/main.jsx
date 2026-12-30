@@ -118,3 +118,5 @@ import './ripple'
 import './reveal'
 
 import './about.css'
+
+import './lost'

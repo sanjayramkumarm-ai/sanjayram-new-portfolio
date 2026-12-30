@@ -1,0 +1,9 @@
+﻿.lost{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:#0b0b1a;color:#fff;text-align:center}
+.lost canvas{position:absolute;inset:0;touch-action:none}
+.lost output{position:absolute;left:20px;top:16px;font-size:1.4rem;font-weight:700}
+.lost div{position:absolute;left:50%;top:50%;translate:-50% -50%;width:90%}
+.lost h1{margin:0;font-size:clamp(2.5rem,10vw,8rem);line-height:1.05;text-shadow:5px 0 #ff4fa3,-5px 0 #2b3bff}
+.lost :is(button,a){display:inline-block;margin:.4rem;font:inherit;font-weight:700;padding:.8rem 1.8rem;border:2px solid #c8ff3d;border-radius:30px;background:#c8ff3d;color:#1c1c1f;text-decoration:none}
+.lost a{background:transparent;color:#fff}
+.has-cursor .lost,.has-cursor .lost *{cursor:auto!important}
+.has-cursor .lost :is(button,a){cursor:pointer!important}
