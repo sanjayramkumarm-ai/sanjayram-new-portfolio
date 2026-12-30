@@ -16,7 +16,7 @@ function start(){
     strip.href=link.getAttribute('href')
     strip.textContent=link.textContent
     strip.style.cssText=`--a:${i*14}deg;--c:${colors[i%colors.length]}`
-    strip.onclick=e=>{e.preventDefault();menu.close();link.click()}
+    strip.onclick=e=>{e.preventDefault();menu.close();go(strip.hash)}
     menu.append(strip)
   })
   document.body.append(menu)
@@ -26,3 +26,16 @@ function start(){
   logo.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();menu.showModal()},true)
 }
 start()
+
+
+function go(hash){
+  const section=document.querySelector(hash)
+  if(!section)return
+  // Pinned sections move, so measure the holder around them
+  const box=section.closest('.pin-spacer')||section
+  requestAnimationFrame(()=>{
+    scrollTo({top:box.getBoundingClientRect().top+scrollY,behavior:'instant'})
+    history.replaceState(null,'',hash)
+  })
+}
+

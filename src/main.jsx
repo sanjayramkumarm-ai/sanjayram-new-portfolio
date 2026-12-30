@@ -96,3 +96,5 @@ import './loader'
 import './ink'
 
 import './fan'
+
+import './brief'

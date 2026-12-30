@@ -1,0 +1,6 @@
+﻿.brief{display:grid;gap:.8rem;max-width:560px;margin-top:2rem;padding:1.5rem;border:2px solid;border-radius:24px;box-sizing:border-box}
+.brief h3{margin:0;font-size:1.6rem}
+.brief label{display:grid;gap:.25rem;font-weight:700}
+.brief :is(input,select,textarea){font:inherit;font-weight:400;padding:.6rem .8rem;border:2px solid #8886;border-radius:12px;background:#fff;color:#1c1c1f;cursor:text!important}
+.brief button{font:inherit;font-weight:700;padding:.8rem;border:2px solid #1c1c1f;border-radius:30px;background:#c8ff3d;color:#1c1c1f}
+@media(min-width:1000px){#contact{position:relative;min-height:760px}.brief{position:absolute;right:6vw;top:110px;width:42vw;margin:0}}
