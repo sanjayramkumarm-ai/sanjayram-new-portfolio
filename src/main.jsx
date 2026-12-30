@@ -94,3 +94,5 @@ import './slides'
 import './loader'
 
 import './ink'
+
+import './fan'
