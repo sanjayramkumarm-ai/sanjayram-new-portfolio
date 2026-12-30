@@ -1,0 +1,2 @@
+﻿::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.inking *,.inking body{transition:none!important}

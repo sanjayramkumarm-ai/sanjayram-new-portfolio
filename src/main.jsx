@@ -92,3 +92,5 @@ import './editorial'
 import './slides'
 
 import './loader'
+
+import './ink'
