@@ -1,16 +1,18 @@
-﻿#journey{padding-top:110px!important}
-#journey .path{display:grid!important;grid-template-columns:repeat(3,1fr);align-items:end;gap:14px;border:0!important;background:none!important;max-width:none;width:100%;margin:2rem 0 0;padding:0;list-style:none}
-#journey .path::before,#journey .path::after,#journey .path li::before,#journey .path li::after{content:none}
-#journey .path li{position:relative;box-sizing:border-box;margin:0;padding:1.5rem;border:3px solid #1c1c1f;border-radius:24px 24px 6px 6px;box-shadow:8px 8px 0 #1c1c1f;color:#1c1c1f;min-height:220px}
+﻿#journey{padding-top:110px!important;padding-bottom:80px!important}
+#journey > :not(h2):not(.path){display:none!important}
+#journey h2{font-size:clamp(2.2rem,4.5vw,4rem)}
+#journey .path{position:relative;display:grid!important;grid-template-columns:repeat(3,1fr);gap:40px;align-items:start;width:100%;max-width:none;margin:3rem 0 0;padding:0;border:0!important;background:none!important;box-shadow:none!important;list-style:none}
+#journey .path::before{content:'';position:absolute;left:8%;right:8%;top:80px;border-top:5px dashed #c8ff3d}
+#journey .path::after,#journey .path li::before,#journey .path li::after{content:none}
+#journey .path li:nth-child(n+4){display:none!important}
+#journey .path li{position:relative;margin:0;padding:1.8rem;border:3px solid #1c1c1f;border-radius:28px;background:#f3efe3;box-shadow:8px 8px 0 #1c1c1f;rotate:-2deg;text-align:center}
+#journey .path li:nth-child(2){margin-top:70px;rotate:2deg;background:#c8ff3d}
+#journey .path li:nth-child(3){background:#ff8fc4}
 #journey .path li *{color:#1c1c1f}
-#journey .path li h3{font-size:clamp(1.3rem,2.2vw,2rem);line-height:1.15;margin:0 0 .8rem}
+#journey .path li h3{font-size:clamp(1.3rem,2vw,1.8rem);line-height:1.2;margin:0 0 .8rem}
 #journey .path li p{font-size:1rem;margin:0}
-#journey .path li:nth-child(1){background:#ff8fc4}
-#journey .path li:nth-child(2){background:#ffb84d;min-height:300px}
-#journey .path li:nth-child(3){background:#c8ff3d;min-height:380px}
-#journey .path li:nth-child(3)::after{content:'';position:absolute;left:0;right:0;bottom:100%;height:170px;background:url('/me.webp') center bottom/contain no-repeat;pointer-events:none}
 @media(max-width:800px){
-  #journey .path{grid-template-columns:1fr;gap:20px}
-  #journey .path li:nth-child(n){min-height:0}
-  #journey .path li:nth-child(3){margin-top:150px}
+  #journey .path{grid-template-columns:1fr;gap:24px}
+  #journey .path::before{content:none}
+  #journey .path li:nth-child(2){margin-top:0}
 }
