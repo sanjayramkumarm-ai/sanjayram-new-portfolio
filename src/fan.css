@@ -11,3 +11,11 @@
 
 .logo::after{content:none}
 .logo::before{content:'\2630';margin-right:.8rem}
+
+/* menu icon and fan on the right */
+header{display:flex!important;align-items:center}
+header .logo{flex:1;display:flex!important;justify-content:space-between;align-items:center;transform:none!important}
+header .logo::before{content:none}
+header .logo::after{content:'\2630';margin:0}
+.fan a{left:auto;right:30px;justify-content:flex-start;padding:0 0 0 1.5rem;border-right:0;border-left:12px solid #fff;transform-origin:calc(100% - 30px) 50%;rotate:calc(var(--a) * -1)}
+.fan a:hover,.fan a:focus-visible{translate:-14px 0}
