@@ -3,3 +3,8 @@
 .lead > :has(> .btn){display:contents}
 .lead .btn{margin:0}
 .lead .btn[download]{margin-left:auto}
+
+/* keep the first page buttons visible */
+.hero .lead{display:flex!important;opacity:1!important;visibility:visible!important;transform:none!important;position:relative;z-index:4}
+.hero .lead > *{opacity:1!important;visibility:visible!important;transform:none!important}
+.hero .lead .btn{display:inline-block!important;opacity:1!important;visibility:visible!important;translate:none!important}
