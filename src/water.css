@@ -1,0 +1,3 @@
+﻿.hero h1.editorial{position:relative}
+.water{position:absolute;left:0;top:-30px;width:100%;height:calc(100% + 60px);touch-action:pan-y}
+.hero h1.editorial.wet i{opacity:0!important}
