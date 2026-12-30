@@ -8,3 +8,6 @@
 .fan-close{position:absolute;right:20px;top:20px;font:inherit;padding:.5rem 1.4rem;border:0;border-radius:30px;background:#c8ff3d;color:#1c1c1f}
 @keyframes fan{from{rotate:0deg}}
 @media(prefers-reduced-motion:reduce){.fan a{animation:none}}
+
+.logo::after{content:none}
+.logo::before{content:'\2630';margin-right:.8rem}
