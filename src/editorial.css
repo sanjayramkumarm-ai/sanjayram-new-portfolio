@@ -1,0 +1,8 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&display=swap');
+.hero h1.editorial{font-family:'Bodoni Moda',Didot,Georgia,serif;font-weight:400;font-size:min(7.2vw,13vh);line-height:1.08;letter-spacing:-.02em;text-transform:uppercase;text-align:center;width:100%;margin:0;padding:0}
+.editorial i{display:block;font-style:normal;white-space:nowrap}
+.editorial em{display:inline-block;width:1.15em;height:1.15em;margin:0 .12em;vertical-align:-.18em;border-radius:50% 50% 0 0;overflow:hidden;background:#c8ff3d}
+.editorial img{width:100%;height:100%;object-fit:cover;object-position:top}
+.editorial sup{font-size:.5em;line-height:0}
+
+.hero h1.editorial{font-optical-sizing:none;font-variation-settings:'opsz' 18}

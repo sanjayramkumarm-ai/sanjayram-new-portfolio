@@ -1,0 +1,11 @@
+﻿div.intro{visibility:hidden}
+.loader{position:fixed;inset:0;z-index:19;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;color:#1c1c1f;background:#d9f28f radial-gradient(#fff9 1.5px,transparent 2px) 0 0/14px 14px;transition:translate .6s cubic-bezier(.7,0,.2,1)}
+.loader.out{translate:0 -100%}
+.loader img{height:min(30vh,240px)}
+.loader p{margin:0;padding:.4rem .9rem;background:#1c1c1f;color:#d9f28f;font-size:1.5rem;font-weight:800;text-transform:uppercase}
+.loader .bar{width:min(280px,70vw);height:22px}
+.loader .bar div{width:0;height:100%;background:repeating-linear-gradient(90deg,#1c1c1f 0 11px,transparent 11px 14px)}
+.loader output{font-size:1.5rem}
+.loader button{font:inherit;cursor:pointer;padding:.5rem 1.4rem;border:2px solid #1c1c1f;border-radius:30px;background:transparent;color:inherit}
+
+.intro{visibility:hidden!important}

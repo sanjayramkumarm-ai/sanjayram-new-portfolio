@@ -1,0 +1,10 @@
+﻿body,header,.white,.hero{transition:background-color .5s,color .5s}
+.theme{position:fixed;right:14px;top:80px;z-index:6;font:inherit;font-size:.85rem;padding:.4rem 1rem;border-radius:30px;border:2px solid #1c1c1f;background:#c8ff3d;color:#1c1c1f;cursor:pointer}
+[data-theme=dark] body{background:#1c1c1f;color:#f3efe3}
+[data-theme=dark] :is(header,nav.open,.white){background:#26262c}
+[data-theme=dark] header{border-color:#f3efe3}
+[data-theme=dark] h1 span{color:#8f9bff}
+[data-theme=dark] .lime{color:#1c1c1f}
+[data-theme=dark] .hero .btn{background:#f3efe3;color:#1c1c1f}
+[data-theme=dark] .btn.alt{color:#f3efe3}
+[data-theme=dark] .card{border-color:#f3efe366}

@@ -1,0 +1,12 @@
+﻿/* transparent background behind the face */
+.hero h1.editorial em{background:transparent;border-radius:0}
+.hero h1.editorial em img{object-fit:cover;transform:scale(2.2);transform-origin:55% 0}
+
+/* close the empty space below the name */
+.no-stage{display:none}
+.hero *:has(> .no-stage){display:none!important}
+.hero{display:flex!important;flex-direction:column;justify-content:flex-start!important;gap:2rem;height:auto!important;min-height:0!important;padding-bottom:3rem!important}
+.hint{display:none}
+
+/* face size: change 1.45em to make it bigger or smaller */
+.hero h1.editorial em{width:1.45em;height:1.45em;margin:-.3em .05em 0;vertical-align:-.22em;clip-path:polygon(0 0,100% 0,100% 100%,22% 100%,22% 62%,0 62%)}

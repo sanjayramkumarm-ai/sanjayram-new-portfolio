@@ -1,0 +1,5 @@
+﻿.curve{overflow:hidden;background:#2b3bff;display:flex;justify-content:center}
+.curve svg{width:100%;min-width:700px;flex:none}
+.curve text{fill:#fff;font-size:68px;font-weight:800;letter-spacing:-1px}
+[data-theme=dark] .curve{background:#c8ff3d}
+[data-theme=dark] .curve text{fill:#1c1c1f}

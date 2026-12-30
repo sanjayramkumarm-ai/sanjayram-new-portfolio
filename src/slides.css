@@ -1,0 +1,4 @@
+﻿.slide{clip-path:none!important;box-shadow:0 -18px 40px #0003}
+.slide.solid{background-color:#f3efe3}
+[data-theme=dark] .slide.solid{background-color:#1c1c1f}
+header,.theme{z-index:15!important}

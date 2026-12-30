@@ -1,0 +1,32 @@
+:root{--cream:#f3efe3;--ink:#1c1c1f;--blue:#2b3bff;--lime:#c8ff3d;font:18px/1.6 'Atkinson Hyperlegible',sans-serif;color:var(--ink);background:var(--cream)}
+*{box-sizing:border-box;margin:0;padding:0}body{overflow-x:clip}a{color:inherit}ul,ol{list-style:none}
+h1,h2,h3,.logo,.big,.intro p,.card button{font-family:'Bricolage Grotesque',sans-serif;line-height:1}
+h1{font-size:clamp(3rem,11vw,10rem);font-weight:800;letter-spacing:-.04em}h1 span{display:block;color:var(--blue);text-align:right}
+h2{font-size:clamp(2.2rem,6vw,5rem);font-weight:800;letter-spacing:-.03em;margin-bottom:2rem;max-width:14ch}p{max-width:56ch;margin-bottom:1rem}
+:focus-visible{outline:3px solid #ff4fa3;outline-offset:3px}
+section{padding:clamp(4rem,10vw,8rem) 5vw}
+header{position:fixed;z-index:5;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;padding:.6rem 1.2rem;background:#fff;border:2px solid var(--ink);border-radius:40px}
+.logo{font-weight:800;text-decoration:none}nav{display:flex;gap:1.4rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.menu{display:none}.skip{position:fixed;top:-99px;z-index:9;background:var(--lime);padding:.6rem}.skip:focus{top:8px}
+.hero{min-height:100svh;display:flex;flex-direction:column;padding-top:7rem;padding-bottom:2rem}
+.stage{flex:1;min-height:340px;cursor:pointer;margin:-2vw 0}.fallback{display:grid;place-items:center;height:100%;margin:auto}
+.lead{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--ink);color:var(--cream);padding:.8rem 1.5rem;border-radius:40px;text-decoration:none;font-weight:700;border:2px solid currentColor;transition:transform .2s}
+.btn:hover{transform:rotate(-3deg) scale(1.05)}.btn.alt{background:transparent;color:var(--ink)}
+.white{background:#fff}.dark{background:var(--ink);color:var(--cream)}.blue{background:var(--blue);color:#fff}.lime{background:var(--lime)}
+.split{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:end}
+.row{display:grid;grid-template-columns:1fr 3fr;gap:1rem;padding:1.3rem 0;border-top:1px solid #f3efe344}
+.row ul{display:flex;flex-wrap:wrap;gap:.6rem}.row li{border:1px solid;border-radius:30px;padding:.3rem 1rem;transition:.2s}.row li:hover{background:var(--lime);color:var(--ink);transform:rotate(-4deg)}
+.card{border:2px solid var(--ink);border-radius:28px;padding:1.8rem clamp(1.2rem,4vw,3rem);margin-top:-2px}
+.card button{all:unset;cursor:pointer;display:block;width:100%;font:800 clamp(2rem,7vw,6rem)/1 'Bricolage Grotesque',sans-serif}.card button:focus-visible{outline:3px solid #ff4fa3}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s}.more>div{overflow:hidden}.open .more{grid-template-rows:1fr}.more p:first-child{margin-top:1.5rem}
+.card .btn{background:transparent;color:inherit;margin:4px}
+.path{position:relative;padding-left:2.5rem}.line{position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--lime)}.path li{padding:1.5rem 0}.path h3{font-size:clamp(1.5rem,3vw,2.5rem);margin-bottom:.5rem}
+.foot{padding:4rem 5vw 1.5rem;overflow:hidden}.big{font-size:18vw;font-weight:800;white-space:nowrap;color:var(--lime);max-width:none}.foot p:last-child{display:flex;justify-content:space-between;max-width:none}
+.intro{position:fixed;inset:0;z-index:10;background:var(--blue);color:#fff;display:grid;place-content:center;justify-items:center;gap:2rem;clip-path:circle(150% at 50% 50%)}
+.intro p{font-size:13vw;font-weight:800;display:flex;overflow:hidden;max-width:none}.intro button{font:inherit;padding:.5rem 1.4rem;border-radius:30px;border:0;background:var(--lime);cursor:pointer}
+@media(max-width:760px){.menu{display:block;font:inherit;background:var(--lime);border:0;border-radius:20px;padding:.2rem 1rem}
+nav{display:none;position:absolute;top:110%;left:0;right:0;flex-direction:column;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:1.2rem}nav.open{display:flex}
+.split,.row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.stage{position:relative}.stage>div{position:absolute!important;inset:0}
