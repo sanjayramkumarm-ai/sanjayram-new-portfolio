@@ -93,7 +93,6 @@ import './slides'
 
 import './loader'
 
-import './ink'
 
 import './fan'
 
@@ -120,3 +119,4 @@ import './reveal'
 import './about.css'
 
 import './lost'
+import './portal'
