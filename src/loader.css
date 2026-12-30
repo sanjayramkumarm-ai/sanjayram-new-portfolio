@@ -1,11 +1,10 @@
-﻿div.intro{visibility:hidden}
-.loader{position:fixed;inset:0;z-index:19;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;color:#1c1c1f;background:#d9f28f radial-gradient(#fff9 1.5px,transparent 2px) 0 0/14px 14px;transition:translate .6s cubic-bezier(.7,0,.2,1)}
-.loader.out{translate:0 -100%}
-.loader img{height:min(30vh,240px)}
-.loader p{margin:0;padding:.4rem .9rem;background:#1c1c1f;color:#d9f28f;font-size:1.5rem;font-weight:800;text-transform:uppercase}
-.loader .bar{width:min(280px,70vw);height:22px}
-.loader .bar div{width:0;height:100%;background:repeating-linear-gradient(90deg,#1c1c1f 0 11px,transparent 11px 14px)}
-.loader output{font-size:1.5rem}
+﻿.intro{visibility:hidden!important}
+.loader{--p:0;position:fixed;inset:0;z-index:19;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;color:#1c1c1f;background:#d9f28f radial-gradient(#fff9 1.5px,transparent 2px) 0 0/14px 14px;transition:clip-path .7s cubic-bezier(.7,0,.2,1);clip-path:circle(150% at 50% 50%)}
+.loader.out{clip-path:circle(0% at 50% 50%)}
+.loader .stagebox{width:max-content;max-width:94vw}
+.loader .runner{position:relative;height:min(28vh,220px)}
+.loader .runner img{position:absolute;bottom:0;left:calc(var(--p)*100%);height:100%;translate:-50% 0;animation:hop .35s ease-out infinite alternate}
+.loader .name{margin:0;font-size:min(13vw,180px);font-weight:900;line-height:1;background:linear-gradient(90deg,#2b3bff calc(var(--p)*100%),#1c1c1f26 0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.loader output{font-size:1.5rem;font-weight:700}
 .loader button{font:inherit;cursor:pointer;padding:.5rem 1.4rem;border:2px solid #1c1c1f;border-radius:30px;background:transparent;color:inherit}
-
-.intro{visibility:hidden!important}
+@keyframes hop{to{transform:translateY(-18px)}}
