@@ -108,11 +108,9 @@ import './journey.css'
 
 import './beyond'
 
-import './water'
 
 import './hero-buttons.css'
 
-import './ripple'
 
 import './reveal'
 
