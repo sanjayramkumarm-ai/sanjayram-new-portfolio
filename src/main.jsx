@@ -124,3 +124,5 @@ import './about-font.css'
 import './water'
 
 import './ripple'
+
+import './about.js'
