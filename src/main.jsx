@@ -116,3 +116,5 @@ import './hero-buttons.css'
 import './ripple'
 
 import './reveal'
+
+import './about.css'
