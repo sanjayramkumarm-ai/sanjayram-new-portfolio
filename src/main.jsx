@@ -120,3 +120,5 @@ import './about.css'
 
 import './lost'
 import './portal'
+
+import './about-font.css'
