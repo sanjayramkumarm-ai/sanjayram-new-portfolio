@@ -1,0 +1,12 @@
+﻿#beyond{display:block!important;overflow:hidden;background:#1c1c1f!important;padding:110px 0 90px!important}
+#beyond > p{display:none!important}
+#beyond h2{color:#f3efe3!important;margin:0 0 3rem;padding:0 5vw}
+.ribbon{overflow:hidden;width:104%;margin-left:-2%;padding:1rem 0;background:#c8ff3d;color:#1c1c1f;rotate:-1.5deg}
+.ribbon:nth-child(2){background:#2b3bff;color:#fff;rotate:1.5deg}
+.ribbon:nth-child(3){background:#ff8fc4;color:#1c1c1f}
+.ribbon > div{display:flex;width:max-content;animation:slide 24s linear infinite}
+.ribbon:nth-child(2) > div{animation-direction:reverse}
+.ribbon span{white-space:pre;font-size:clamp(2rem,5vw,4.5rem);font-weight:800;line-height:1.2}
+.ribbon:hover > div{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ribbon > div{animation:none}.ribbon span{white-space:normal;padding:0 5vw}.ribbon > div{width:auto}.ribbon span+span{display:none}}

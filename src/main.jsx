@@ -106,3 +106,5 @@ import './skills.css'
 import './projects'
 
 import './journey.css'
+
+import './beyond'
