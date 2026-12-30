@@ -1,0 +1,3 @@
+﻿@property --hole{syntax:'<length>';inherits:false;initial-value:0px}
+.loader.loader.out{translate:none;transition:none;mask-image:radial-gradient(circle,#0000 var(--hole),#000 calc(var(--hole) + 1px));animation:open .6s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes open{to{--hole:75vmax}}
