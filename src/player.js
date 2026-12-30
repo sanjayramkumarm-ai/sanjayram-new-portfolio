@@ -4,8 +4,16 @@
 const song=''
 const chords=[[262,330,392,523],[220,262,330,440],[175,220,262,349],[196,247,294,392]]
 
-let on=true,ctx,out,timer,step=0,audio
+let wanted=true,volume=.25,ctx,out,meter,data,timer,step=0,audio,frame
 
+function setup(){
+  ctx=new AudioContext()
+  out=ctx.createGain();meter=ctx.createAnalyser()
+  meter.fftSize=512;data=new Uint8Array(meter.frequencyBinCount)
+  out.connect(meter).connect(ctx.destination)
+  if(song){audio=new Audio(song);audio.loop=true;ctx.createMediaElementSource(audio).connect(out)}
+  ctx.onstatechange=draw
+}
 function key(freq,length,loud){
   const now=ctx.currentTime
   ;[1,2,3].forEach(h=>{
@@ -25,45 +33,71 @@ function next(){
   key(chord[[0,1,2,3,2,1,2,1][step%8]],2,.14)
   step++
 }
+const sounding=()=>wanted&&ctx?.state==='running'&&(!song||!audio.paused)
 
+const wave='<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>'
 const button=document.createElement('button')
 button.className='music'
-button.innerHTML='<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span></span>'
-function draw(){
-  button.classList.toggle('playing',on)
-  button.lastChild.textContent=on?'Music on':'Music off'
-  button.setAttribute('aria-pressed',on)
+button.innerHTML=wave+'<span class="state"></span>'
+button.setAttribute('aria-expanded','false')
+
+const panel=document.createElement('div')
+panel.className='sound-panel'
+panel.hidden=true
+panel.innerHTML=wave+`<strong>Piano Instrumental</strong>
+  <button class="toggle"></button>
+  <label>Volume <input type="range" min="0" max="1" step="0.05" value="${volume}"></label>
+  <button class="shut">Close</button>`
+
+const bars=[button,panel].map(el=>el.querySelectorAll('.eq i'))
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches
+
+function move(){
+  meter.getByteFrequencyData(data)
+  bars.forEach(set=>set.forEach((bar,i)=>bar.style.transform=`scaleY(${.25+data[[2,3,4,6,9][i]]/220})`))
+  frame=requestAnimationFrame(move)
 }
-const sounding=()=>song?!!audio&&!audio.paused:ctx?.state==='running'
+function draw(){
+  const live=sounding()
+  button.querySelector('.state').textContent=live?'Music on':'Music off'
+  panel.querySelector('.toggle').textContent=live?'Pause':'Play'
+  cancelAnimationFrame(frame)
+  if(live&&!calm)move()
+  else bars.forEach(set=>set.forEach(bar=>bar.style.transform=''))
+}
 function play(){
-  on=true
-  if(song){
-    if(!audio){audio=new Audio(song);audio.loop=true;audio.volume=.12}
-    audio.play().catch(()=>{})
-  }else{
-    if(!ctx){ctx=new AudioContext();out=ctx.createGain();out.connect(ctx.destination)}
-    ctx.resume();out.gain.value=.25
-    clearInterval(timer);timer=setInterval(next,420)
-  }
+  wanted=true
+  if(!ctx)setup()
+  ctx.resume().then(draw)
+  out.gain.value=volume
+  audio?.play().then(draw).catch(()=>{})
+  clearInterval(timer)
+  if(!song)timer=setInterval(next,420)
   draw()
 }
-function stop(){
-  on=false;clearInterval(timer);audio?.pause()
+function pause(){
+  wanted=false;clearInterval(timer);audio?.pause()
   if(out)out.gain.value=0
   draw()
 }
-button.onclick=()=>on&&sounding()?stop():play()
+function open(show){
+  panel.hidden=!show
+  button.setAttribute('aria-expanded',show)
+}
+
+button.onclick=()=>open(panel.hidden)
+panel.querySelector('.toggle').onclick=()=>sounding()?pause():play()
+panel.querySelector('.shut').onclick=()=>open(false)
+panel.querySelector('input').oninput=e=>{volume=+e.target.value;if(out&&wanted)out.gain.value=volume}
+addEventListener('keydown',e=>{if(e.key==='Escape')open(false)})
 
 // If the browser blocked sound, start on the first interaction
-const unlock=e=>{
-  if(on&&!sounding()&&!e.target.closest?.('.music'))play()
-}
+const unlock=e=>{if(wanted&&!sounding()&&!panel.contains(e.target))play()}
 ;['pointerdown','keydown','touchend'].forEach(type=>addEventListener(type,unlock,true))
 
 function mount(){
   const header=document.querySelector('header')
   if(!header)return requestAnimationFrame(mount)
-  header.append(button);play()
+  header.append(button);document.body.append(panel);play()
 }
 mount()
-
