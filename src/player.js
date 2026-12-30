@@ -4,7 +4,7 @@
 const song=''
 const chords=[[262,330,392,523],[220,262,330,440],[175,220,262,349],[196,247,294,392]]
 
-let on=false,ctx,out,timer,step=0,audio
+let on=true,ctx,out,timer,step=0,audio
 
 function key(freq,length,loud){
   const now=ctx.currentTime
@@ -19,6 +19,7 @@ function key(freq,length,loud){
   })
 }
 function next(){
+  if(ctx.state!=='running')return
   const chord=chords[Math.floor(step/8)%chords.length]
   if(step%8===0)key(chord[0]/2,3.5,.18)
   key(chord[[0,1,2,3,2,1,2,1][step%8]],2,.14)
@@ -33,14 +34,16 @@ function draw(){
   button.lastChild.textContent=on?'Music on':'Music off'
   button.setAttribute('aria-pressed',on)
 }
-function start(){
+const sounding=()=>song?!!audio&&!audio.paused:ctx?.state==='running'
+function play(){
   on=true
   if(song){
     if(!audio){audio=new Audio(song);audio.loop=true;audio.volume=.4}
-    audio.play().catch(()=>{on=false;draw()})
+    audio.play().catch(()=>{})
   }else{
     if(!ctx){ctx=new AudioContext();out=ctx.createGain();out.connect(ctx.destination)}
-    ctx.resume();out.gain.value=1;next();timer=setInterval(next,420)
+    ctx.resume();out.gain.value=1
+    clearInterval(timer);timer=setInterval(next,420)
   }
   draw()
 }
@@ -49,11 +52,17 @@ function stop(){
   if(out)out.gain.value=0
   draw()
 }
-button.onclick=()=>on?stop():start()
+button.onclick=()=>on&&sounding()?stop():play()
+
+// If the browser blocked sound, start on the first interaction
+const unlock=e=>{
+  if(on&&!sounding()&&!e.target.closest?.('.music'))play()
+}
+;['pointerdown','keydown','touchend'].forEach(type=>addEventListener(type,unlock,true))
 
 function mount(){
   const header=document.querySelector('header')
   if(!header)return requestAnimationFrame(mount)
-  header.append(button);draw()
+  header.append(button);play()
 }
 mount()
