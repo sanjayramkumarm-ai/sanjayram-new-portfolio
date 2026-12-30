@@ -17,3 +17,12 @@
 #skills li::before{background:#2b3bff}
 #skills li:hover::before{background:#c8ff3d}
 @media(max-width:800px){#skills .row:nth-of-type(n){grid-column:1/-1;rotate:0deg}}
+
+@media(min-width:801px){
+  #skills{grid-template-columns:repeat(12,1fr);gap:18px;padding-top:110px!important;padding-bottom:40px!important;min-height:0!important}
+  #skills h2{font-size:clamp(2.2rem,4vw,3.8rem);margin:0 0 .5rem}
+  #skills .row:nth-of-type(n){grid-column:span 3;padding:1.1rem}
+  #skills .row:nth-of-type(n+5){grid-column:span 4}
+  #skills h3{font-size:1.2rem;margin:0 0 .7rem}
+  #skills li{font-size:.9rem;padding:.3rem .7rem}
+}

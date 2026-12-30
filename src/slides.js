@@ -15,7 +15,7 @@ function start(){
       el.classList.add('slide')
       if(getComputedStyle(el).backgroundColor==='rgba(0, 0, 0, 0)')el.classList.add('solid')
       // Projects already has its own sideways scroll
-      if(el.id==='projects'||i===slides.length-1)return
+      if(el.id==='skills'||el.id==='projects'||i===slides.length-1)return
       ScrollTrigger.create({trigger:el,pin:true,pinSpacing:false,invalidateOnRefresh:true,
         start:()=>el.offsetHeight<innerHeight?'top top':'bottom bottom',
         end:()=>'+='+Math.min(el.offsetHeight,innerHeight)})
@@ -24,3 +24,4 @@ function start(){
   },100)
 }
 start()
+
