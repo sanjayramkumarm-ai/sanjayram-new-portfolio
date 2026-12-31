@@ -1,17 +1,20 @@
-﻿@import url('https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:wght@400;500;700&display=swap');
-#contact>*:not(.ask){display:none!important}
-#contact .ask{grid-column:1/-1;width:100%;max-width:760px;margin:0 auto;min-height:70vh;display:flex;flex-direction:column;justify-content:center;gap:1.5rem;padding:100px 24px;box-sizing:border-box;text-align:left;font-family:'Playfair Display',Georgia,serif;pointer-events:auto;position:relative;z-index:2}
-.ask *{box-sizing:border-box;font-family:inherit}
-.ask h2{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(2.2rem,5vw,4rem);line-height:1.15;margin:0}
-.ask .step,.ask .help{margin:0;opacity:.7}
-.ask .bar{height:2px;background:#8884}
-.ask .bar i{display:block;height:100%;background:currentColor;transition:width .3s}
-.ask input,.ask textarea{width:100%;background:transparent;color:inherit;border:0;border-bottom:1px solid currentColor;border-radius:0;font-size:1.4rem;padding:.6rem 0;resize:vertical}
-.ask input:focus-visible,.ask textarea:focus-visible{outline:0;border-bottom-width:3px}
-.ask .row{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
-.ask button{font-size:1rem;cursor:pointer;color:inherit;background:transparent;border:1px solid currentColor;border-radius:99px;padding:.8rem 1.8rem}
-.ask button.back{border:0;padding:.8rem 0;text-decoration:underline}
-.ask [hidden]{display:none!important}
-.ask .error{margin:0;min-height:1.4em;font-weight:700}
-.ask .links{margin:2rem 0 0;font-size:.95rem}
-.ask a{color:inherit;overflow-wrap:anywhere}
+﻿@import url('https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;700&display=swap');
+#contact>*:not(.cf){display:none!important}
+#contact .cf{grid-column:1/-1;width:100%;max-width:980px;margin:0 auto;padding:140px 24px 90px;box-sizing:border-box;text-align:center;position:relative;z-index:2;pointer-events:auto}
+.cf,.cf *{box-sizing:border-box;font-family:'Manrope',system-ui,sans-serif}
+.cf h2{font-family:'Anton',Impact,sans-serif!important;font-weight:400;font-size:clamp(3rem,9vw,7rem);line-height:1.1;text-transform:uppercase;margin:0}
+.cf .intro{margin:1rem 0 0;font-size:1.15rem}
+.cf svg{display:block;width:min(360px,70%);margin:1.5rem auto 3rem}
+.cf .info{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-bottom:4rem}
+.cf .info b{display:block;font-size:.85rem;font-weight:500;opacity:.65;margin-bottom:.4rem}
+.cf a{color:inherit;overflow-wrap:anywhere}
+.cf form{display:grid;grid-template-columns:1fr 1fr;gap:2rem 1rem;text-align:left}
+.cf label{display:block;font-weight:700;font-size:1rem}
+.cf label.wide,.cf .wide{grid-column:1/-1}
+.cf input:not([type=checkbox]),.cf textarea{display:block;width:100%;background:transparent;color:inherit;border:0;border-bottom:2px solid currentColor;border-radius:0;font-size:1.05rem;font-weight:400;padding:.7rem 0;resize:vertical}
+.cf input:focus-visible,.cf textarea:focus-visible{outline:0;border-bottom-width:4px}
+.cf .agree{display:flex;gap:.7rem;justify-content:center;align-items:center;font-weight:400;font-size:.95rem}
+.cf .send{text-align:center}
+.cf button{cursor:pointer;background:transparent;color:inherit;border:2px solid currentColor;border-radius:99px;padding:.8rem 2.6rem;font-size:1.05rem;font-weight:700}
+.cf .status{min-height:1.4em;margin:1rem 0 0}
+@media(max-width:700px){.cf .info,.cf form{grid-template-columns:1fr}}
