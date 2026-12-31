@@ -7,5 +7,3 @@
 .loader .bar div{width:0;height:100%;background:repeating-linear-gradient(90deg,#1c1c1f 0 11px,transparent 11px 14px)}
 .loader output{font-size:1.5rem}
 .loader button{font:inherit;cursor:pointer;padding:.5rem 1.4rem;border:2px solid #1c1c1f;border-radius:30px;background:transparent;color:inherit}
-
-.loader button{display:none!important}
