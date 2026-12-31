@@ -125,4 +125,3 @@ import './water'
 
 import './ripple'
 
-import './contact.js'
