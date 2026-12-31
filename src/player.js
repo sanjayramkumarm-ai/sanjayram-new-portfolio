@@ -39,7 +39,7 @@ const wave='<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i><
 const button=document.createElement('button')
 button.className='music'
 button.innerHTML=wave+'<span class="state"></span>'
-button.setAttribute('aria-expanded','false')
+
 
 const panel=document.createElement('div')
 panel.className='sound-panel'
@@ -85,14 +85,14 @@ function open(show){
   button.setAttribute('aria-expanded',show)
 }
 
-button.onclick=()=>open(panel.hidden)
+button.onclick=()=>sounding()?pause():play()
 panel.querySelector('.toggle').onclick=()=>sounding()?pause():play()
 panel.querySelector('.shut').onclick=()=>open(false)
 panel.querySelector('input').oninput=e=>{volume=+e.target.value;if(out&&wanted)out.gain.value=volume}
 addEventListener('keydown',e=>{if(e.key==='Escape')open(false)})
 
 // If the browser blocked sound, start on the first interaction
-const unlock=e=>{if(wanted&&!sounding()&&!panel.contains(e.target))play()}
+const unlock=e=>{if(wanted&&!sounding()&&!panel.contains(e.target)&&!button.contains(e.target))play()}
 ;['pointerdown','keydown','touchend'].forEach(type=>addEventListener(type,unlock,true))
 
 function mount(){
@@ -101,3 +101,4 @@ function mount(){
   header.append(button);document.body.append(panel);play()
 }
 mount()
+
